@@ -36,7 +36,8 @@ struct StreamProfile
     Resolution resolution;
     int fps{0};
     std::string format;
-    std::string encoder{"h265"};
+    std::string encoder{"av1"};
+    std::string jpeg_decoder{"hw"};  // MJPG only: hw (nvv4l2decoder) or sw (jpegdec)
 };
 
 struct CameraStreamConfig
@@ -49,7 +50,8 @@ struct CameraStreamConfig
     bool active;
     int bitrate{0};
     std::string format;
-    std::string encoder{"h265"};
+    std::string encoder{"av1"};
+    std::string jpeg_decoder{"hw"};  // MJPG only: hw (nvv4l2decoder) or sw (jpegdec)
 };
 
 class CameraStreamNode : public rclcpp::Node

@@ -1,33 +1,29 @@
 camera_stream_node:
   ros__parameters:
-    stream.destination_host: 192.168.1.69
+    stream.destination_host: 192.168.1.50
 
     profiles.normal.bitrate: 8000
     profiles.normal.width: 1280
     profiles.normal.height: 720
     profiles.normal.fps: 30
     profiles.normal.format: MJPG
-    profiles.normal.encoder: h265  # Options: av1, h265 (GUI receives H265 RTP over UDP)
+    profiles.normal.encoder: h265 # Options: av1, h265
 
     profiles.zed.bitrate: 12000
-    profiles.zed.width: 1920
-    profiles.zed.height: 1080
+    # ZED 2i V4L2 exposes stereo side-by-side YUY2, not 1920x1080 NV12.
+    # The sender crops the left 1280x720 view before AV1 encoding.
+    profiles.zed.width: 2560
+    profiles.zed.height: 720
     profiles.zed.fps: 30
-    profiles.zed.format: NV12
-    profiles.zed.encoder: h265  # Options: av1, h265 (GUI receives H265 RTP over UDP)
+    profiles.zed.format: YUY2
+    profiles.zed.encoder: av1  # Options: av1, h265
 
     profiles.gimbal.bitrate: 8000
     profiles.gimbal.width: 1920
     profiles.gimbal.height: 1080
-    profiles.gimbal.fps: 30
-    profiles.gimbal.format: MJPG  # OBSBOT only offers YUYV up to 640x480
-    profiles.gimbal.encoder: h265  # Options: av1, h265 (GUI receives H265 RTP over UDP)
-
-    # FPV 1920x1080
-    profiles.fpv_1080p.bitrate: 8000
-    profiles.fpv_1080p.width: 1920
-    profiles.fpv_1080p.height: 1080
-    profiles.fpv_1080p.fps: 30
-    profiles.fpv_1080p.format: MJPG
-    profiles.fpv_1080p.encoder: h265
-
+    profiles.gimbal.fps: 60
+    # OBSBOT Tiny 2 Lite (detected as gimbal): 1080p only as MJPG, and its MJPG needs the
+    # software decoder (the hardware one stalls on its 4:2:2 frames)
+    profiles.gimbal.format: MJPG
+    profiles.gimbal.jpeg_decoder: sw  # Options: hw (default), sw
+    profiles.gimbal.encoder: av1  # Options: av1, h265

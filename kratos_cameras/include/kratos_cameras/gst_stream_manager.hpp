@@ -15,6 +15,7 @@ namespace kratos_cameras
 struct GstCameraPipelineConfig
 {
     std::string camera_device;
+    std::string camera_name;
     std::string format;
     int width{0};
     int height{0};
@@ -22,7 +23,8 @@ struct GstCameraPipelineConfig
     int bitrate{0};
     std::string destination_host;
     int destination_port{0};
-    std::string encoder{"h265"};
+    std::string encoder{"av1"};
+    std::string jpeg_decoder{"hw"};  // MJPG only: hw (nvv4l2decoder) or sw (jpegdec)
 };
 
 class GstStreamManager
